@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://comicvine.gamespot.com">
+<meta name="referrer" content="no-referrer">
+<title>Comic Vine look-up</title>
+<script>
+  // Runs inside a sandboxed frame. It can't see the app, its database or its settings.
+  addEventListener('message', function (e) {
+    if (e.source !== parent || !e.data || !/^(search|issues)$/.test(e.data.resource)) return
+    var q = new URLSearchParams(e.data.params)
+    q.set('format', 'jsonp')
+    q.set('json_callback', 'received')
+    var done = false
+    window.received = function (response) { done = true; parent.postMessage({ response: response }, '*') }
+    var s = document.createElement('script')
+    s.onload = s.onerror = function () { if (!done) parent.postMessage({ response: null }, '*') }
+    s.src = 'https://comicvine.gamespot.com/api/' + e.data.resource + '/?' + q
+    document.head.append(s)
+  })
+  parent.postMessage({ ready: true }, '*')
+</script>
