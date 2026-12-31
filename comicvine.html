@@ -6,7 +6,7 @@
 <script>
   // Runs inside a sandboxed frame. It can't see the app, its database or its settings.
   addEventListener('message', function (e) {
-    if (e.source !== parent || !e.data || !/^(search|issues)$/.test(e.data.resource)) return
+    if (e.source !== parent || !e.data || !/^(search|issues|volume\/4050-\d+|issue\/4000-\d+)$/.test(e.data.resource)) return
     var q = new URLSearchParams(e.data.params)
     q.set('format', 'jsonp')
     q.set('json_callback', 'received')
